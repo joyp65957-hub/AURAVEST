@@ -1,0 +1,784 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AURAVEST | Financial Innovation</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#071525;
+color:white;
+}
+
+:root{
+--gold:#d9bd83;
+--green:#16c784;
+--red:#ea3943;
+--panel:#10243a;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 6%;
+background:#08192a;
+border-bottom:1px solid #d9bd8355;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+letter-spacing:4px;
+color:var(--gold);
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:14px;
+}
+
+nav a:hover{color:var(--gold)}
+
+.hero{
+min-height:85vh;
+display:flex;
+align-items:center;
+padding:80px 8%;
+background:radial-gradient(circle at 80% 30%,#294461,#071525 60%);
+}
+
+.hero-content{max-width:700px}
+
+.hero h1{
+font-size:clamp(45px,8vw,85px);
+letter-spacing:5px;
+margin-bottom:25px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+color:#c5d1dd;
+font-size:17px;
+line-height:2;
+}
+
+.btn{
+display:inline-block;
+padding:15px 28px;
+margin-top:20px;
+background:var(--gold);
+color:#071525;
+font-weight:bold;
+border:0;
+border-radius:5px;
+text-decoration:none;
+cursor:pointer;
+}
+
+.btn:hover{background:white}
+
+section{padding:85px 7%}
+
+.title{
+text-align:center;
+color:var(--gold);
+font-size:34px;
+margin-bottom:35px;
+}
+
+.about{
+max-width:800px;
+margin:auto;
+text-align:center;
+line-height:2;
+color:#c5d1dd;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.card{
+background:var(--panel);
+padding:35px;
+border:1px solid #d9bd8344;
+border-radius:12px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-7px);
+border-color:var(--gold);
+}
+
+.card h3{
+color:var(--gold);
+margin-bottom:15px;
+}
+
+.card p{
+color:#c5d1dd;
+line-height:1.8;
+}
+
+/* FOUNDER */
+
+.founder{
+background:#0b1d30;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.founder img{
+width:100%;
+max-width:450px;
+height:auto;
+display:block;
+object-fit:cover;
+border-radius:15px;
+border:2px solid var(--gold);
+}
+
+.founder p{
+line-height:2;
+color:#c5d1dd;
+}
+
+/* ACCOUNT */
+
+.panel{
+background:var(--panel);
+padding:30px;
+border:1px solid #d9bd8355;
+border-radius:12px;
+margin:25px auto;
+max-width:900px;
+}
+
+input{
+display:block;
+width:100%;
+padding:16px;
+margin:12px 0;
+background:#071525;
+border:1px solid #52677b;
+border-radius:5px;
+color:white;
+font-size:15px;
+}
+
+#accountMessage{
+color:var(--gold);
+margin-top:15px;
+line-height:1.7;
+}
+
+/* DASHBOARD */
+
+.balance{
+font-size:clamp(32px,6vw,55px);
+color:white;
+margin:20px 0;
+}
+
+.demo-label{
+color:var(--gold);
+font-size:12px;
+letter-spacing:2px;
+}
+
+.price{
+font-size:30px;
+font-weight:bold;
+}
+
+.market-top{
+display:flex;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+canvas{
+width:100%;
+height:280px;
+display:block;
+margin-top:25px;
+background:#091a2b;
+border-radius:10px;
+}
+
+.trade-buttons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.buy{background:var(--green);color:white}
+.sell{background:var(--red);color:white}
+
+footer{
+background:#050f1a;
+padding:40px 7%;
+text-align:center;
+color:#aab6c3;
+line-height:2;
+}
+
+footer h2{
+color:var(--gold);
+letter-spacing:4px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#16c784;
+color:white;
+padding:15px 20px;
+border-radius:40px;
+text-decoration:none;
+font-weight:bold;
+z-index:200;
+}
+
+@media(max-width:750px){
+header{flex-direction:column;gap:20px}
+nav{justify-content:center;gap:14px}
+nav a{font-size:12px}
+.founder{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">AURAVEST</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#markets">Markets</a>
+<a href="#trading">Trading</a>
+<a href="#founder">Founder</a>
+<a href="#account">Account</a>
+</nav>
+</header>
+
+<!-- HOMEPAGE -->
+
+<section class="hero" id="home">
+<div class="hero-content">
+
+<h1>WELCOME TO <span>AURAVEST</span></h1>
+
+<p>
+A modern financial technology experience
+built around innovation, financial knowledge,
+market education and transparency.
+</p>
+
+<a href="#about" class="btn">DISCOVER AURAVEST</a>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="title">ABOUT AURAVEST</h2>
+
+<p class="about">
+Auravest is a financial education and technology
+brand focused on helping people understand
+financial markets, trading concepts and
+responsible financial decisions.
+
+Our vision is to bring knowledge and technology
+together through an accessible digital experience.
+</p>
+
+</section>
+
+<!-- FEATURES -->
+
+<section id="markets">
+
+<h2 class="title">OUR FEATURES</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Market Education</h3>
+<p>
+Explore financial markets and understand
+how market prices change.
+</p>
+</div>
+
+<div class="card">
+<h3>Trading Simulation</h3>
+<p>
+Practice with a demonstration trading
+environment without risking real money.
+</p>
+</div>
+
+<div class="card">
+<h3>Market Analysis</h3>
+<p>
+Explore simulated market charts,
+price movements and trading concepts.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- FOUNDER WITH UPLOADED PHOTO -->
+
+<section class="founder" id="founder">
+
+<div>
+
+<h2 class="title">MEET THE FOUNDER</h2>
+
+<h1 style="color:#d9bd83;margin-bottom:20px">
+Ebuka Molokwu
+</h1>
+
+<p>
+Founder profile of AURAVEST.
+
+Building a vision around innovation,
+technology, knowledge and responsible
+financial education.
+</p>
+
+</div>
+
+<div>
+
+<img
+src="./ebuka.png"
+alt="Ebuka Molokwu, Auravest founder"
+onerror="this.alt='Founder photograph not found. Please upload ebuka.png beside index.html.'"
+>
+
+</div>
+
+</section>
+
+<!-- ACCOUNT -->
+
+<section id="account">
+
+<h2 class="title">AURAVEST ACCOUNT</h2>
+
+<div class="panel">
+
+<h3 style="color:#d9bd83">CREATE DEMO ACCOUNT</h3>
+
+<p style="color:#aaa;margin:15px 0">
+Demonstration profile only.
+</p>
+
+<input id="signupName" placeholder="Full Name">
+
+<input id="signupEmail" type="email"
+placeholder="Email Address">
+
+<button class="btn" onclick="demoSignup()">
+CREATE DEMO PROFILE
+</button>
+
+<hr style="margin:30px 0;border-color:#52677b">
+
+<h3 style="color:#d9bd83">DEMO LOGIN</h3>
+
+<input id="loginName" placeholder="Enter your name">
+
+<button class="btn" onclick="demoLogin()">
+ENTER DEMO DASHBOARD
+</button>
+
+<p id="accountMessage"></p>
+
+</div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+<h2 class="title">TRADING DASHBOARD</h2>
+
+<div class="panel">
+
+<p class="demo-label">SIMULATED ACCOUNT BALANCE</p>
+
+<div class="balance">₦30,000,000.00</div>
+
+<p style="color:#aaa">
+Demo funds only — not withdrawable.
+</p>
+
+</div>
+
+<div class="panel">
+
+<h2 style="color:#d9bd83;margin-bottom:25px">
+MARKET OVERVIEW
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<p>Skyrocket Price</p>
+<h2 class="price" id="marketPrice">$150.00</h2>
+</div>
+
+<div class="card">
+<p>Market Movement</p>
+<h2 id="percentage" style="color:#16c784">
++0.00%
+</h2>
+</div>
+
+<div class="card">
+<p>Market Status</p>
+<h2 style="color:#16c784">DEMO ACTIVE</h2>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SKYROCKET TRADING -->
+
+<section id="trading">
+
+<h2 class="title">SKYROCKET TRADING</h2>
+
+<div class="panel">
+
+<div class="market-top">
+
+<div>
+<p style="color:#aaa">SIMULATED ASSET</p>
+<h2 style="color:#d9bd83">SKYROCKET / USD</h2>
+</div>
+
+<div>
+<div class="price" id="chartPrice">$150.00</div>
+<div id="chartPercentage">+0.00%</div>
+</div>
+
+</div>
+
+<canvas id="skyChart"></canvas>
+
+<div class="trade-buttons">
+
+<button class="btn buy" onclick="simulateTrade('BUY')">
+BUY SIMULATION
+</button>
+
+<button class="btn sell" onclick="simulateTrade('SELL')">
+SELL SIMULATION
+</button>
+
+</div>
+
+<p id="tradeMessage"
+style="margin-top:25px;color:#d9bd83;line-height:1.8">
+Waiting for simulated market movement...
+</p>
+
+<p style="color:#aaa;font-size:12px;margin-top:20px">
+All prices and chart movements are randomly
+generated demonstration data. No actual trades
+or financial transactions take place.
+</p>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="title">CONTACT AURAVEST</h2>
+
+<p style="text-align:center;color:#c5d1dd">
+For enquiries, contact our team.
+</p>
+
+<div style="text-align:center">
+
+<a class="btn"
+href="https://wa.me/2347062989743"
+target="_blank">
+CHAT ON WHATSAPP
+</a>
+
+</div>
+</section>
+
+<footer>
+
+<h2>AURAVEST</h2>
+
+<p>Technology | Innovation | Knowledge</p>
+
+<p>© 2026 AURAVEST. All Rights Reserved.</p>
+
+<p>
+Financial education and trading simulation prototype.
+Not a licensed brokerage or investment service.
+</p>
+
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/2347062989743"
+target="_blank">
+WhatsApp
+</a>
+
+<script>
+
+// DEMO ACCOUNT
+
+function demoSignup(){
+
+let name=document.getElementById("signupName").value.trim();
+
+let email=document.getElementById("signupEmail").value.trim();
+
+if(!name || !email || !email.includes("@")){
+
+document.getElementById("accountMessage").innerText=
+"Please enter a valid name and email.";
+
+return;
+}
+
+document.getElementById("accountMessage").innerText=
+"Demo profile created for "+name+
+". You can now enter the demo dashboard.";
+
+document.getElementById("loginName").value=name;
+
+}
+
+function demoLogin(){
+
+let name=document.getElementById("loginName").value.trim();
+
+if(!name){
+
+document.getElementById("accountMessage").innerText=
+"Please enter your name.";
+
+return;
+}
+
+document.getElementById("accountMessage").innerText=
+"Welcome to the Auravest demonstration, "+name+".";
+
+document.getElementById("dashboard").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+// SKYROCKET SIMULATION
+
+const canvas=document.getElementById("skyChart");
+const ctx=canvas.getContext("2d");
+
+let price=150;
+let previousPrice=150;
+let candles=[];
+
+for(let i=0;i<35;i++){
+
+let open=price;
+let close=price+(Math.random()-.5)*4;
+
+candles.push({
+open:open,
+close:close,
+high:Math.max(open,close)+Math.random()*2,
+low:Math.min(open,close)-Math.random()*2
+});
+
+price=close;
+
+}
+
+function drawChart(){
+
+let width=canvas.clientWidth;
+let height=280;
+
+canvas.width=width;
+canvas.height=height;
+
+ctx.clearRect(0,0,width,height);
+
+let values=candles.flatMap(c=>[c.high,c.low]);
+
+let min=Math.min(...values)-3;
+let max=Math.max(...values)+3;
+
+let range=max-min || 1;
+
+function getY(value){
+return height-20-((value-min)/range)*(height-40);
+}
+
+ctx.strokeStyle="#253c51";
+
+for(let i=1;i<5;i++){
+
+let y=i*height/5;
+
+ctx.beginPath();
+ctx.moveTo(0,y);
+ctx.lineTo(width,y);
+ctx.stroke();
+
+}
+
+let gap=width/candles.length;
+
+candles.forEach((c,i)=>{
+
+let x=i*gap+gap/2;
+
+let rising=c.close>=c.open;
+
+let color=rising?"#16c784":"#ea3943";
+
+ctx.strokeStyle=color;
+ctx.fillStyle=color;
+ctx.lineWidth=2;
+
+ctx.beginPath();
+ctx.moveTo(x,getY(c.high));
+ctx.lineTo(x,getY(c.low));
+ctx.stroke();
+
+let top=getY(Math.max(c.open,c.close));
+
+let bottom=getY(Math.min(c.open,c.close));
+
+ctx.fillRect(
+x-gap*.3,
+top,
+gap*.6,
+Math.max(2,bottom-top)
+);
+
+});
+
+}
+
+function updateMarket(){
+
+previousPrice=price;
+
+let movement=(Math.random()-.5)*5;
+
+price=Math.max(1,price+movement);
+
+candles.push({
+
+open:previousPrice,
+close:price,
+high:Math.max(previousPrice,price)+Math.random()*2,
+low:Math.min(previousPrice,price)-Math.random()*2
+
+});
+
+if(candles.length>35){
+candles.shift();
+}
+
+let change=((price-150)/150)*100;
+
+let color=change>=0?"#16c784":"#ea3943";
+
+document.getElementById("marketPrice").innerText=
+"$"+price.toFixed(2);
+
+document.getElementById("chartPrice").innerText=
+"$"+price.toFixed(2);
+
+document.getElementById("percentage").innerText=
+(change>=0?"+":"")+change.toFixed(2)+"%";
+
+document.getElementById("chartPercentage").innerText=
+(change>=0?"+":"")+change.toFixed(2)+"%";
+
+document.getElementById("percentage").style.color=color;
+
+document.getElementById("chartPercentage").style.color=color;
+
+drawChart();
+
+}
+
+function simulateTrade(type){
+
+document.getElementById("tradeMessage").innerText=
+type+" simulation recorded at $"+price.toFixed(2)+
+". No real transaction occurred.";
+
+}
+
+window.addEventListener("resize",drawChart);
+
+drawChart();
+
+setInterval(updateMarket,1500);
+
+</script>
+
+</body>
+</html>
+```
